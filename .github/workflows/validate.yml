@@ -19,7 +19,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
-      - run: pip install pytest-homeassistant-custom-component ruff
+      - name: Install with the versions Home Assistant itself ships
+        run: |
+          pip install --no-deps pytest-homeassistant-custom-component
+          HA=$(python -c "import importlib.metadata as m; print(next(r.split('==')[1] for r in m.requires('pytest-homeassistant-custom-component') if r.startswith('homeassistant==')))")
+          curl -sSfo constraints.txt "https://raw.githubusercontent.com/home-assistant/core/$HA/homeassistant/package_constraints.txt"
+          pip install -c constraints.txt pytest-homeassistant-custom-component ruff
       - run: ruff check .
       - run: python -m pytest -q
 
