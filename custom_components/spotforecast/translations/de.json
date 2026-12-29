@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Einen kostenlosen API-Schlüssel gibt es auf [spotforecast.eu]({signup_url}): registrieren, Konto öffnen und Schlüssel erstellen.",
+        "data": {
+          "api_key": "API-Schlüssel",
+          "zone": "Gebotszone"
+        }
+      },
+      "reauth_confirm": {
+        "description": "Der API-Schlüssel funktioniert nicht mehr. Erstelle einen neuen in deinem Konto auf [spotforecast.eu]({signup_url}).",
+        "data": {
+          "api_key": "API-Schlüssel"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Der API-Schlüssel wurde abgelehnt.",
+      "rate_limited": "Das Tageslimit dieses Schlüssels ist aufgebraucht. Versuche es morgen erneut.",
+      "cannot_connect": "spotforecast.eu ist nicht erreichbar. Versuche es gleich noch einmal."
+    },
+    "abort": {
+      "already_configured": "Diese Zone ist bereits eingerichtet.",
+      "cannot_connect": "spotforecast.eu ist nicht erreichbar. Versuche es gleich noch einmal.",
+      "reauth_successful": "Der neue Schlüssel funktioniert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Preiseinstellungen",
+        "description": "Endpreis = (Marktpreis × Wechselkurs + Aufschlag) × (1 + MwSt.). Mit den Standardwerten siehst du den reinen Marktpreis in EUR.",
+        "data": {
+          "currency": "Währung",
+          "exchange_rate": "Wechselkurs",
+          "surcharge": "Aufschlag pro kWh",
+          "vat": "MwSt. (%)",
+          "window_hours": "Länge des günstigsten Zeitfensters (Stunden)",
+          "lookahead_days": "Vorausschau (Tage)"
+        },
+        "data_description": {
+          "exchange_rate": "Wie viel 1 EUR in deiner Währung kostet.",
+          "surcharge": "Netzentgelte und Gebühren des Anbieters in deiner Währung, ohne MwSt.",
+          "lookahead_days": "Wie weit im Voraus nach dem günstigsten Zeitfenster gesucht wird."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_price": {
+        "name": "Aktueller Preis"
+      },
+      "cheapest_window": {
+        "name": "Beginn des günstigsten Zeitfensters"
+      },
+      "forecast_issued": {
+        "name": "Prognose erstellt"
+      }
+    }
+  }
+}

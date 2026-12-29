@@ -1,0 +1,94 @@
+# spotforecast.eu for Home Assistant
+
+Electricity spot prices for the next 7 days: market prices as far as the auction has set them,
+a forecast beyond that. 35 European bidding zones.
+
+I'm Jan, a freelancer, and I run [spotforecast.eu](https://spotforecast.eu). You can look at the
+[forecast chart](https://spotforecast.eu/en/forecast) without signing up.
+
+🇨🇿 [Česky níže](#česky)
+
+## Installation
+
+You need Home Assistant 2026.3 or newer and [HACS](https://hacs.xyz).
+
+1. In HACS open the menu ⋮ → **Custom repositories**, add
+   `https://github.com/jan-mucha/ha-spotforecast` with type **Integration**.
+2. Download **spotforecast.eu** and restart Home Assistant.
+3. [Sign up](https://spotforecast.eu/en/signup) and create an API key in your account.
+4. **Settings → Devices & services → Add integration → spotforecast.eu**, paste the key and pick
+   your zone.
+
+## What you get
+
+| Sensor | Meaning |
+|---|---|
+| Current price | Price of this hour. The attribute `prices` lists every hour ahead with `start`, `end`, `price` and `origin` (`market` or `forecast`). |
+| Cheapest window start | When the cheapest consecutive hours start. Attributes: `end`, `average_price`, `contains_forecast`. Once a window begins, the sensor keeps it until it ends. |
+| Forecast issued | When the forecast was made. |
+
+By default you see the plain market price in EUR/kWh. Under **Configure** you can set:
+
+- currency and exchange rate (a fixed number, it does not update itself)
+- a surcharge per kWh and VAT, to get close to the price you really pay
+- length of the cheapest window (3 hours) and how many days ahead to search (3 days)
+
+`Final price = (market price × exchange rate + surcharge) × (1 + VAT)`
+
+The integration asks the API once an hour. The free plan allows 100 requests a day, so one key is
+enough for up to four zones.
+
+## Start something in the cheapest hours
+
+```yaml
+automation:
+  - alias: Charge in the cheapest window
+    triggers:
+      - trigger: time
+        at: sensor.spot_price_cz_cheapest_window_start
+    actions:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.charger
+```
+
+Entity names depend on your zone and language, so check yours first. The window can still move while
+it is ahead, because a new forecast comes out every day.
+
+## Good to know
+
+- It is a forecast and it is wrong at times, mostly on days with extreme prices. Older forecasts can
+  be compared with the real prices in the chart on the website.
+- Prices are hourly.
+- It is free for now. If I ever introduce a small fee to cover the running costs, I will announce it
+  in advance.
+- Market data come from the ENTSO-E Transparency Platform.
+
+Found a problem or missing something? [Open an issue](https://github.com/jan-mucha/ha-spotforecast/issues).
+
+---
+
+## Česky
+
+Spotové ceny elektřiny na 7 dní dopředu: ceny z trhu, dokud jsou známé, a dál předpověď. Celkem 35
+evropských cenových zón včetně Česka a Slovenska.
+
+Jmenuju se Honza, jsem freelancer a provozuji [spotforecast.eu](https://spotforecast.eu/cs).
+[Graf s předpovědí](https://spotforecast.eu/cs/forecast?zone=CZ) si prohlédnete i bez registrace.
+
+### Instalace
+
+Potřebujete Home Assistant 2026.3 nebo novější a [HACS](https://hacs.xyz).
+
+1. V HACS otevřete nabídku ⋮ → **Vlastní repozitáře** a přidejte
+   `https://github.com/jan-mucha/ha-spotforecast`, typ **Integrace**.
+2. Stáhněte **spotforecast.eu** a restartujte Home Assistant.
+3. [Zaregistrujte se](https://spotforecast.eu/cs/signup) a v účtu si vytvořte klíč k API.
+4. **Nastavení → Zařízení a služby → Přidat integraci → spotforecast.eu**, vložte klíč a vyberte zónu.
+
+### Ceny v korunách
+
+Ve výchozím stavu vidíte čistou tržní cenu v EUR/kWh. V nastavení integrace si zvolte měnu `CZK`,
+kurz (třeba 24,5; sám se neaktualizuje) a případně přirážku za distribuci a DPH.
+
+Je to zatím zdarma. Kdybych někdy zavedl malý poplatek na provoz, dám vědět předem.

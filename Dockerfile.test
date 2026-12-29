@@ -1,0 +1,14 @@
+# Runs the test suite inside the real Home Assistant image:
+#   docker build -t ha-spotforecast-test -f Dockerfile.test .
+#   docker run --rm -v "$PWD:/work" ha-spotforecast-test
+FROM ghcr.io/home-assistant/home-assistant:stable
+RUN pip install --no-cache-dir --no-deps pytest-homeassistant-custom-component && \
+    pip install --no-cache-dir pytest pytest-asyncio pytest-aiohttp pytest-socket pytest-freezer \
+      pytest-unordered pytest-timeout pytest-cov syrupy respx requests-mock freezegun mock-open paho-mqtt pytest-xdist ruff
+# The helpers are pinned to one Home Assistant release; run against exactly that one.
+RUN pip install --no-cache-dir --no-deps --target /opt/ha \
+      "$(python -c "import importlib.metadata as m; print(next(r for r in m.requires('pytest-homeassistant-custom-component') if r.startswith('homeassistant==')))")"
+ENV PYTHONPATH=/opt/ha
+WORKDIR /work
+# homeassistant has to be imported before the plugins, or its httpx alias refuses to load.
+ENTRYPOINT ["python", "-c", "import sys, homeassistant, pytest; sys.exit(pytest.main(['-q', '-p', 'no:cacheprovider', *sys.argv[1:]]))"]

@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Klíč k API získáte zdarma na [spotforecast.eu]({signup_url}): zaregistrujte se a v účtu si vytvořte klíč.",
+        "data": {
+          "api_key": "Klíč k API",
+          "zone": "Cenová zóna"
+        }
+      },
+      "reauth_confirm": {
+        "description": "Klíč k API přestal fungovat. Vytvořte si nový v účtu na [spotforecast.eu]({signup_url}).",
+        "data": {
+          "api_key": "Klíč k API"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Klíč k API nebyl přijat.",
+      "rate_limited": "Denní limit dotazů pro tento klíč je vyčerpaný. Zkuste to zítra.",
+      "cannot_connect": "Nepodařilo se spojit se spotforecast.eu. Zkuste to za chvíli."
+    },
+    "abort": {
+      "already_configured": "Tato zóna už je nastavená.",
+      "cannot_connect": "Nepodařilo se spojit se spotforecast.eu. Zkuste to za chvíli.",
+      "reauth_successful": "Nový klíč funguje."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nastavení ceny",
+        "description": "Výsledná cena = (cena na trhu × kurz + přirážka) × (1 + DPH). S výchozími hodnotami uvidíte čistou tržní cenu v EUR.",
+        "data": {
+          "currency": "Měna",
+          "exchange_rate": "Kurz",
+          "surcharge": "Přirážka za kWh",
+          "vat": "DPH (%)",
+          "window_hours": "Délka nejlevnějšího okna (hodiny)",
+          "lookahead_days": "Hledat dopředu (dny)"
+        },
+        "data_description": {
+          "exchange_rate": "Kolik stojí 1 EUR ve vaší měně.",
+          "surcharge": "Distribuce a poplatky dodavatele ve vaší měně, bez DPH.",
+          "lookahead_days": "Jak daleko dopředu hledat nejlevnější okno."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_price": {
+        "name": "Aktuální cena"
+      },
+      "cheapest_window": {
+        "name": "Začátek nejlevnějšího okna"
+      },
+      "forecast_issued": {
+        "name": "Předpověď vydána"
+      }
+    }
+  }
+}

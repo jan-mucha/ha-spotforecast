@@ -1,0 +1,9 @@
+{
+  "entity": {
+    "sensor": {
+      "current_price": { "default": "mdi:cash" },
+      "cheapest_window": { "default": "mdi:clock-star-four-points-outline" },
+      "forecast_issued": { "default": "mdi:update" }
+    }
+  }
+}

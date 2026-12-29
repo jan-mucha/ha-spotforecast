@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Get a free API key at [spotforecast.eu]({signup_url}): sign up, open your account and create a key.",
+        "data": {
+          "api_key": "API key",
+          "zone": "Bidding zone"
+        }
+      },
+      "reauth_confirm": {
+        "description": "The API key no longer works. Create a new one in your account at [spotforecast.eu]({signup_url}).",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The API key was refused.",
+      "rate_limited": "The daily request limit of this key is used up. Try again tomorrow.",
+      "cannot_connect": "Could not reach spotforecast.eu. Try again in a moment."
+    },
+    "abort": {
+      "already_configured": "This zone is already set up.",
+      "cannot_connect": "Could not reach spotforecast.eu. Try again in a moment.",
+      "reauth_successful": "The new key works."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Price settings",
+        "description": "Final price = (market price × exchange rate + surcharge) × (1 + VAT). Leave the defaults for the plain market price in EUR.",
+        "data": {
+          "currency": "Currency",
+          "exchange_rate": "Exchange rate",
+          "surcharge": "Surcharge per kWh",
+          "vat": "VAT (%)",
+          "window_hours": "Cheapest window length (hours)",
+          "lookahead_days": "Look ahead (days)"
+        },
+        "data_description": {
+          "exchange_rate": "How much 1 EUR costs in your currency.",
+          "surcharge": "Distribution and supplier fees, in your currency, without VAT.",
+          "lookahead_days": "How far ahead to search for the cheapest window."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_price": {
+        "name": "Current price"
+      },
+      "cheapest_window": {
+        "name": "Cheapest window start"
+      },
+      "forecast_issued": {
+        "name": "Forecast issued"
+      }
+    }
+  }
+}
