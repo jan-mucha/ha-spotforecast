@@ -35,8 +35,7 @@ By default you see the plain market price in EUR/kWh. Under **Configure** you ca
 
 `Final price = (market price × exchange rate + surcharge) × (1 + VAT)`
 
-The integration asks the API once an hour. The free plan allows 100 requests a day, so one key is
-enough for up to four zones.
+The integration asks the API once an hour, which is well within the daily limit.
 
 ## Start something in the cheapest hours
 
