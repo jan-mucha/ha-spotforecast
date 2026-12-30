@@ -10,14 +10,18 @@ I'm Jan, a freelancer, and I run [spotforecast.eu](https://spotforecast.eu). You
 
 ## Installation
 
-You need Home Assistant 2026.3 or newer and [HACS](https://hacs.xyz).
+Home Assistant 2026.11 or newer, where the Marketplace is built in:
 
-1. In HACS open the menu ⋮ → **Custom repositories**, add
-   `https://github.com/jan-mucha/ha-spotforecast` with type **Integration**.
-2. Download **spotforecast.eu** and restart Home Assistant.
-3. [Sign up](https://spotforecast.eu/en/signup) and create an API key in your account.
-4. **Settings → Devices & services → Add integration → spotforecast.eu**, paste the key and pick
-   your zone.
+1. **Settings → Marketplace → Add from link**, paste
+   `https://github.com/jan-mucha/ha-spotforecast` and confirm. The first time, Home Assistant asks
+   you to connect GitHub.
+2. Open **spotforecast.eu** in the list and select **Install**. The setup opens by itself.
+3. [Sign up](https://spotforecast.eu/en/signup), create an API key in your account, paste it and
+   pick your zone.
+
+Home Assistant 2026.3 to 2026.10 with [HACS](https://hacs.xyz): add the same address under
+⋮ → **Custom repositories** as type **Integration**, download it, restart Home Assistant and add
+spotforecast.eu under **Settings → Devices & services**.
 
 ## What you get
 
@@ -77,13 +81,18 @@ Jmenuju se Honza, jsem freelancer a provozuji [spotforecast.eu](https://spotfore
 
 ### Instalace
 
-Potřebujete Home Assistant 2026.3 nebo novější a [HACS](https://hacs.xyz).
+Home Assistant 2026.11 a novější, kde je Marketplace přímo součástí:
 
-1. V HACS otevřete nabídku ⋮ → **Vlastní repozitáře** a přidejte
-   `https://github.com/jan-mucha/ha-spotforecast`, typ **Integrace**.
-2. Stáhněte **spotforecast.eu** a restartujte Home Assistant.
-3. [Zaregistrujte se](https://spotforecast.eu/cs/signup) a v účtu si vytvořte klíč k API.
-4. **Nastavení → Zařízení a služby → Přidat integraci → spotforecast.eu**, vložte klíč a vyberte zónu.
+1. **Nastavení → Marketplace → Přidat z odkazu**, vložte
+   `https://github.com/jan-mucha/ha-spotforecast` a potvrďte. Poprvé vás Home Assistant vyzve
+   k připojení GitHubu.
+2. V seznamu otevřete **spotforecast.eu** a zvolte **Nainstalovat**. Nastavení se otevře samo.
+3. [Zaregistrujte se](https://spotforecast.eu/cs/signup), v účtu si vytvořte klíč k API, vložte ho
+   a vyberte zónu.
+
+Home Assistant 2026.3 až 2026.10 s [HACS](https://hacs.xyz): přidejte stejnou adresu přes
+⋮ → **Vlastní repozitáře** jako typ **Integrace**, stáhněte ji, restartujte Home Assistant a přidejte
+spotforecast.eu v **Nastavení → Zařízení a služby**.
 
 ### Ceny v korunách
 
