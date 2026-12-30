@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Kľúč k API získate zadarmo na [spotforecast.eu]({signup_url}): zaregistrujte sa a v účte si vytvorte kľúč.",
+        "data": {
+          "api_key": "Kľúč k API",
+          "zone": "Cenová zóna"
+        }
+      },
+      "reauth_confirm": {
+        "description": "Kľúč k API prestal fungovať. Vytvorte si nový v účte na [spotforecast.eu]({signup_url}).",
+        "data": {
+          "api_key": "Kľúč k API"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Kľúč k API nebol prijatý.",
+      "rate_limited": "Denný limit požiadaviek pre tento kľúč je vyčerpaný. Skúste to zajtra.",
+      "cannot_connect": "Nepodarilo sa spojiť so spotforecast.eu. Skúste to o chvíľu."
+    },
+    "abort": {
+      "already_configured": "Táto zóna už je nastavená.",
+      "cannot_connect": "Nepodarilo sa spojiť so spotforecast.eu. Skúste to o chvíľu.",
+      "reauth_successful": "Nový kľúč funguje."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nastavenie ceny",
+        "description": "Výsledná cena = (cena na trhu × kurz + prirážka) × (1 + DPH). S predvolenými hodnotami uvidíte čistú trhovú cenu v EUR.",
+        "data": {
+          "currency": "Mena",
+          "exchange_rate": "Kurz",
+          "surcharge": "Prirážka za kWh",
+          "vat": "DPH (%)",
+          "window_hours": "Dĺžka najlacnejšieho okna (hodiny)",
+          "lookahead_days": "Hľadať dopredu (dni)"
+        },
+        "data_description": {
+          "exchange_rate": "Koľko stojí 1 EUR vo vašej mene.",
+          "surcharge": "Distribúcia a poplatky dodávateľa vo vašej mene, bez DPH.",
+          "lookahead_days": "Ako ďaleko dopredu hľadať najlacnejšie okno."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_price": {
+        "name": "Aktuálna cena"
+      },
+      "cheapest_window": {
+        "name": "Začiatok najlacnejšieho okna"
+      },
+      "forecast_issued": {
+        "name": "Predpoveď vydaná"
+      }
+    }
+  }
+}

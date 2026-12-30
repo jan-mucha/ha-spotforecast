@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Klucz API otrzymasz bezpłatnie na [spotforecast.eu]({signup_url}): zarejestruj się i utwórz klucz na swoim koncie.",
+        "data": {
+          "api_key": "Klucz API",
+          "zone": "Strefa cenowa"
+        }
+      },
+      "reauth_confirm": {
+        "description": "Klucz API przestał działać. Utwórz nowy na swoim koncie w [spotforecast.eu]({signup_url}).",
+        "data": {
+          "api_key": "Klucz API"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Klucz API został odrzucony.",
+      "rate_limited": "Dzienny limit zapytań dla tego klucza został wyczerpany. Spróbuj ponownie jutro.",
+      "cannot_connect": "Nie udało się połączyć ze spotforecast.eu. Spróbuj ponownie za chwilę."
+    },
+    "abort": {
+      "already_configured": "Ta strefa jest już skonfigurowana.",
+      "cannot_connect": "Nie udało się połączyć ze spotforecast.eu. Spróbuj ponownie za chwilę.",
+      "reauth_successful": "Nowy klucz działa."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ustawienia ceny",
+        "description": "Cena końcowa = (cena rynkowa × kurs + dopłata) × (1 + VAT). Przy wartościach domyślnych zobaczysz czystą cenę rynkową w EUR.",
+        "data": {
+          "currency": "Waluta",
+          "exchange_rate": "Kurs",
+          "surcharge": "Dopłata za kWh",
+          "vat": "VAT (%)",
+          "window_hours": "Długość najtańszego okna (godziny)",
+          "lookahead_days": "Szukaj naprzód (dni)"
+        },
+        "data_description": {
+          "exchange_rate": "Ile kosztuje 1 EUR w Twojej walucie.",
+          "surcharge": "Dystrybucja i opłaty sprzedawcy w Twojej walucie, bez VAT.",
+          "lookahead_days": "Jak daleko naprzód szukać najtańszego okna."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_price": {
+        "name": "Aktualna cena"
+      },
+      "cheapest_window": {
+        "name": "Początek najtańszego okna"
+      },
+      "forecast_issued": {
+        "name": "Prognoza wydana"
+      }
+    }
+  }
+}
