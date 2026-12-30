@@ -10,17 +10,15 @@ I'm Jan, a freelancer, and I run [spotforecast.eu](https://spotforecast.eu). You
 
 ## Installation
 
-Home Assistant 2026.11 or newer, where the Marketplace is built in:
-
-1. **Settings → Marketplace → Add from link**, paste
-   `https://github.com/jan-mucha/ha-spotforecast` and confirm. The first time, Home Assistant asks
-   you to connect GitHub.
-2. Open **spotforecast.eu** in the list and select **Install**. The setup opens by itself.
+1. In Home Assistant open **Settings → Marketplace** and search for **spotforecast.eu**.
+2. Open it and select **Install**. The setup opens by itself.
 3. [Sign up](https://spotforecast.eu/en/signup), create an API key in your account, paste it and
    pick your zone.
 
-Home Assistant 2026.3 to 2026.10 with [HACS](https://hacs.xyz): add the same address under
-⋮ → **Custom repositories** as type **Integration**, download it, restart Home Assistant and add
+The [guide with screenshots](https://spotforecast.eu/en/integrations) shows every step.
+
+The Marketplace is built into Home Assistant 2026.11 and newer. On 2026.3 to 2026.10, search for
+**spotforecast.eu** in [HACS](https://hacs.xyz), download it, restart Home Assistant and add
 spotforecast.eu under **Settings → Devices & services**.
 
 ## What you get
@@ -81,17 +79,15 @@ Jmenuju se Honza, jsem freelancer a provozuji [spotforecast.eu](https://spotfore
 
 ### Instalace
 
-Home Assistant 2026.11 a novější, kde je Marketplace přímo součástí:
-
-1. **Nastavení → Marketplace → Přidat z odkazu**, vložte
-   `https://github.com/jan-mucha/ha-spotforecast` a potvrďte. Poprvé vás Home Assistant vyzve
-   k připojení GitHubu.
-2. V seznamu otevřete **spotforecast.eu** a zvolte **Nainstalovat**. Nastavení se otevře samo.
+1. V Home Assistantu otevřete **Nastavení → Marketplace** a vyhledejte **spotforecast.eu**.
+2. Otevřete ho a zvolte **Nainstalovat**. Nastavení se otevře samo.
 3. [Zaregistrujte se](https://spotforecast.eu/cs/signup), v účtu si vytvořte klíč k API, vložte ho
    a vyberte zónu.
 
-Home Assistant 2026.3 až 2026.10 s [HACS](https://hacs.xyz): přidejte stejnou adresu přes
-⋮ → **Vlastní repozitáře** jako typ **Integrace**, stáhněte ji, restartujte Home Assistant a přidejte
+Každý krok ukazuje [návod s obrázky](https://spotforecast.eu/cs/integrations).
+
+Marketplace je součástí Home Assistantu od verze 2026.11. Ve verzích 2026.3 až 2026.10 vyhledejte
+**spotforecast.eu** v [HACS](https://hacs.xyz), stáhněte ho, restartujte Home Assistant a přidejte
 spotforecast.eu v **Nastavení → Zařízení a služby**.
 
 ### Ceny v korunách
